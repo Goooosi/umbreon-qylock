@@ -54,4 +54,5 @@ in
     XCURSOR_THEME = "Bibata-Modern-Ice";
     XCURSOR_SIZE = "24";
   };
+  security.pam.services.sddm.enableGnomeKeyring = true;
 }
