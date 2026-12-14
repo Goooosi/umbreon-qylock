@@ -5,7 +5,10 @@ So this is just my umbreon theme for the [Munchlax theme from qylock](https://gi
 1. Add the input to `flake.nix`
 ```nix
 inputs = {
+  # use unstable
+  nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
   qylock.url = "github:Goooosi/umbreon-qylock";
+  inputs.nixpkgs.follows = "nixpkgs";
 }
 ```
 2. Add to system modules in your outputs

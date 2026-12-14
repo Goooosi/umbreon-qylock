@@ -5,12 +5,15 @@ let
     src = ./umbreon;
     dontUnpack = true;
     installPhase = ''
+      runHook preInstall
       mkdir -p $out/share/sddm/themes/umbreon
-      cp -r $src/* $out/share/sddm/themes/umbreon/
+      cp -r $src/. $out/share/sddm/themes/umbreon/
+      chmod -R u+w $out/share/sddm/themes/umbreon
 
       find $out/share/sddm/themes/umbreon -name '*.qml' -exec sed -i \
         -e 's/import QtGraphicalEffects [0-9.]*/import Qt5Compat.GraphicalEffects/' \
         {} +
+      runHook postInstall
     '';
   };
 in
@@ -54,5 +57,6 @@ in
     XCURSOR_THEME = "Bibata-Modern-Ice";
     XCURSOR_SIZE = "24";
   };
+  services.gnome.gnome-keyring.enable = true;
   security.pam.services.sddm.enableGnomeKeyring = true;
 }

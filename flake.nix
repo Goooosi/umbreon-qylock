@@ -3,6 +3,6 @@
 
   outputs = { self }: {
     nixosModules.default = import ./module.nix;
-    nixosModules.lockscreen = self.nixosModules.default;
+    nixosModules.umbreon-qylock = self.nixosModules.default;
   };
 }
